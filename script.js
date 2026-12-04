@@ -3,6 +3,9 @@ const numberButtons = document.querySelectorAll(".num-buttons");
 const operatorButtons = document.querySelectorAll(".operator-buttons");
 const functionButtons = document.querySelectorAll(".function-buttons");
 const equalsBtn = document.querySelector("#btn-equals");
+const historyList = document.querySelector("#history-list");
+const clearHistoryBtn = document.querySelector("#clear-history-btn");
+const calculationHistory = [];
 const operators = "+-/*"
 const numbers = "1234567890. "
 
@@ -128,6 +131,10 @@ function calculate(operation) {
         input.value = result;
     }
 
+    if (operationArr.length > 1 && !Number.isNaN(result)) {
+        addToHistory(operation.trim(), result);
+    }
+
     return result;
 }
 
@@ -136,5 +143,44 @@ function runCalculator() {
     console.log(currentOperation);
     if (checkValidity(currentOperation)) {
         calculate(currentOperation);
+    }
+}
+
+clearHistoryBtn.addEventListener("click", () => {
+    calculationHistory.length = 0;
+    renderHistory();
+});
+
+function addToHistory(expression, result) {
+    calculationHistory.unshift({ expression, result });
+    renderHistory();
+}
+
+function renderHistory() {
+    historyList.textContent = "";
+
+    if (calculationHistory.length === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.className = "history-empty";
+        emptyItem.textContent = "No calculations yet";
+        historyList.appendChild(emptyItem);
+        return;
+    }
+
+    for (const entry of calculationHistory) {
+        const item = document.createElement("li");
+        item.className = "history-item";
+
+        const exprSpan = document.createElement("span");
+        exprSpan.className = "history-expression";
+        exprSpan.textContent = entry.expression;
+
+        const resultSpan = document.createElement("span");
+        resultSpan.className = "history-result";
+        resultSpan.textContent = `= ${entry.result}`;
+
+        item.appendChild(exprSpan);
+        item.appendChild(resultSpan);
+        historyList.appendChild(item);
     }
 }

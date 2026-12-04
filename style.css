@@ -4,7 +4,7 @@
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -12,6 +12,14 @@ body {
     align-items: center;
     background: #111111;
     font-family: "VT323", monospace;
+}
+
+.calculator-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .main {
@@ -154,4 +162,94 @@ body {
     text-shadow:
         0 0 5px #ff8800,
         0 0 10px #ff8800;
+}
+
+.history-panel {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    min-height: 60vh;
+    max-height: 60vh;
+    padding: 12px;
+    box-sizing: border-box;
+    gap: 10px;
+    background: #1a1a1a;
+    border: 4px solid #4a4a4a;
+    box-shadow:
+        0 0 15px #000,
+        inset 0 0 20px #050505;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #228b22;
+    padding-bottom: 6px;
+}
+
+.history-title {
+    color: #00ff41;
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.history-clear-btn {
+    padding: 4px 10px;
+    background: #4a0000;
+    color: #ff8080;
+    border: 2px solid #555;
+    font-family: "VT323", monospace;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.history-clear-btn:hover {
+    background: #7a0000;
+    color: #ffffff;
+}
+
+.history-list {
+    flex: 1;
+    list-style: none;
+    overflow-y: auto;
+    background: #021f02;
+    border: 3px solid #228b22;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 6px;
+    border-bottom: 1px dashed #165916;
+    color: #32ff32;
+    font-size: 20px;
+    word-break: break-all;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-expression {
+    color: #88cc88;
+}
+
+.history-result {
+    color: #32ff32;
+    font-weight: bold;
+}
+
+.history-empty {
+    color: #228b22;
+    font-size: 20px;
+    text-align: center;
+    margin: auto 0;
 }
